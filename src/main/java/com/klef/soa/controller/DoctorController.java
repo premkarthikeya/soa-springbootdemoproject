@@ -94,4 +94,13 @@ public class DoctorController
 		List<Doctor> doctors = service.displayDoctorsByGender(gender);
 		return ResponseEntity.status(200).body(doctors);
 	}
+	
+	
+	//Display Doctor Count
+	@GetMapping("/count")
+	public ResponseEntity<String> doctorCount() {
+		Long Count = service.doctorCount();
+		String msg = "Total Doctors =  " + Count;
+		return ResponseEntity.ok(msg);
+	}
 }
